@@ -116,7 +116,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .wizard-button:focus-visible {
+    .wizard-button:focus-visible, .fortune-button:focus-visible {
       outline: 2px solid var(--gold);
       outline-offset: 8px;
       border-radius: 48%;
@@ -174,6 +174,41 @@
     }
 
     .answer.visible strong { animation: reveal .8s both; }
+
+    .fortune {
+      margin: 18px auto 0;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .fortune.visible { opacity: 1; transform: translateY(0); }
+    .fortune-title { margin: 0 0 12px; color: var(--muted); font-size: 1rem; }
+
+    .fortune-button {
+      padding: 12px 20px;
+      color: #24203b;
+      border: 1px solid rgba(255, 242, 205, .8);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe9ae, #e9c976);
+      box-shadow: 0 5px 25px rgba(246, 217, 145, .18);
+      cursor: pointer;
+      font: 700 1rem/1.2 Georgia, 'Times New Roman', serif;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .fortune-button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(246, 217, 145, .3); }
+    .fortune-message {
+      max-width: 520px;
+      min-height: 56px;
+      margin: 16px auto 0;
+      color: var(--gold);
+      font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+      line-height: 1.5;
+      text-shadow: 0 0 20px rgba(246, 217, 145, .2);
+    }
+
+    .fortune-message.reveal { animation: reveal .5s both; }
     .footnote { margin: 14px 0 0; color: rgba(200, 196, 220, .68); font-size: .82rem; }
 
     .magic-burst {
@@ -265,23 +300,60 @@
       <p>Moja kristalna kugla kaže…</p>
       <strong>Tvoje ime je Danica!</strong>
     </section>
+
+    <section class="fortune" id="fortune" aria-live="polite" hidden>
+      <p class="fortune-title">A ovo je tvoj kolačić sudbine…</p>
+      <button class="fortune-button" id="fortune-button" type="button">🥠 Otvori kolačić sudbine</button>
+      <p class="fortune-message" id="fortune-message" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
     <p class="footnote">✨ Čarolija radi svaki put. ✨</p>
   </main>
 
   <script>
     const button = document.querySelector('#guess-button');
     const answer = document.querySelector('#answer');
+    const fortune = document.querySelector('#fortune');
+    const fortuneButton = document.querySelector('#fortune-button');
+    const fortuneMessage = document.querySelector('#fortune-message');
     const scene = document.querySelector('.scene');
     let hasGuessed = false;
+
+    const fortunes = [
+      'Pred tobom je dan pun lepih iznenađenja.',
+      'Tvoj osmeh će nekome ulepšati ceo dan.',
+      'Mala hrabrost danas vodi do velike radosti.',
+      'Uskoro će ti stići vest koja će te obradovati.',
+      'Veruj sebi — već znaš više nego što misliš.',
+      'Jedna nova prilika čeka da joj kažeš „da“.',
+      'Sreća se krije u malim trenucima. Uživaj u njima!',
+      'Tvoja dobrota pronaći će put nazad do tebe.',
+      'Lepa avantura počinje jednim malim korakom.',
+      'Želja koju čuvaš u srcu polako se približava.'
+    ];
 
     button.addEventListener('click', () => {
       if (!hasGuessed) {
         hasGuessed = true;
         answer.hidden = false;
-        requestAnimationFrame(() => answer.classList.add('visible'));
+        fortune.hidden = false;
+        requestAnimationFrame(() => {
+          answer.classList.add('visible');
+          fortune.classList.add('visible');
+        });
         button.querySelector('.tap-hint').innerHTML = '<span class="spark" aria-hidden="true">✦</span> Pogodi ponovo <span class="spark" aria-hidden="true">✦</span>';
         button.setAttribute('aria-label', 'Čarobnjak je pogodio: tvoje ime je Danica. Klikni za još čarolije.');
       }
+      makeMagic();
+    });
+
+    fortuneButton.addEventListener('click', () => {
+      const currentFortune = fortuneMessage.textContent;
+      const availableFortunes = fortunes.filter((message) => message !== currentFortune);
+      const nextFortune = availableFortunes[Math.floor(Math.random() * availableFortunes.length)];
+      fortuneMessage.classList.remove('reveal');
+      fortuneMessage.textContent = nextFortune;
+      requestAnimationFrame(() => fortuneMessage.classList.add('reveal'));
       makeMagic();
     });
 
