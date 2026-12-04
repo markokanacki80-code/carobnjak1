@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10152f">
+  <meta name="description" content="Mala čarobna igra: klikni i čarobnjak će pogoditi tvoje ime.">
+  <title>Čarobnjak pogađa tvoje ime</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #10152f;
+      --ink: #f9f2dc;
+      --muted: #c8c4dc;
+      --gold: #f6d991;
+      --violet: #9c8bda;
+      --glass: rgba(25, 29, 61, .74);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 105%, rgba(84, 69, 137, .55), transparent 48%),
+        radial-gradient(ellipse at 12% 18%, rgba(61, 76, 134, .27), transparent 34%),
+        linear-gradient(160deg, #121a37 0%, var(--night) 58%, #201b42 100%);
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    body::before, body::after {
+      position: fixed;
+      inset: 0;
+      content: '';
+      pointer-events: none;
+    }
+
+    body::before {
+      opacity: .7;
+      background-image:
+        radial-gradient(1px 1px at 8% 20%, #fff8d6 99%, transparent),
+        radial-gradient(2px 2px at 22% 78%, #c9c5ff 99%, transparent),
+        radial-gradient(1px 1px at 79% 16%, #fff8d6 99%, transparent),
+        radial-gradient(2px 2px at 91% 61%, #d2c9ff 99%, transparent),
+        radial-gradient(1px 1px at 63% 88%, #fff8d6 99%, transparent),
+        radial-gradient(1px 1px at 43% 11%, #fff 99%, transparent),
+        radial-gradient(2px 2px at 3% 55%, #e8d8a4 99%, transparent);
+    }
+
+    body::after {
+      background: linear-gradient(90deg, rgba(7, 10, 25, .26), transparent 20%, transparent 80%, rgba(7, 10, 25, .26));
+    }
+
+    .scene {
+      position: relative;
+      width: min(100% - 32px, 760px);
+      padding: 46px 24px 40px;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .moon {
+      position: absolute;
+      z-index: -1;
+      top: 10px;
+      left: 50%;
+      width: 250px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(246, 217, 145, .16);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 217, 145, .09), transparent 68%);
+      transform: translateX(-50%);
+      box-shadow: 0 0 90px rgba(153, 135, 220, .12);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: .78rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 7vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.08;
+      text-shadow: 0 2px 24px rgba(165, 146, 235, .3);
+    }
+
+    .intro {
+      margin: 14px auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.8vw, 1.18rem);
+      line-height: 1.6;
+    }
+
+    .wizard-button {
+      position: relative;
+      display: block;
+      width: min(100%, 340px);
+      margin: 26px auto 0;
+      padding: 0;
+      overflow: visible;
+      color: inherit;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wizard-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 8px;
+      border-radius: 48%;
+    }
+
+    .wizard-art {
+      display: block;
+      width: 100%;
+      filter: drop-shadow(0 15px 28px rgba(0, 0, 0, .36));
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    .wizard-button:hover .wizard-art,
+    .wizard-button:focus-visible .wizard-art {
+      transform: translateY(-5px) scale(1.025);
+      filter: drop-shadow(0 18px 34px rgba(174, 151, 255, .28));
+    }
+
+    .tap-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: -6px;
+      padding: 11px 18px;
+      color: #24203b;
+      border: 1px solid rgba(255, 242, 205, .8);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe9ae, #e9c976);
+      box-shadow: 0 5px 25px rgba(246, 217, 145, .18);
+      font: 700 .95rem/1.2 Georgia, 'Times New Roman', serif;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .wizard-button:hover .tap-hint { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(246, 217, 145, .3); }
+    .tap-hint .spark { font-size: 1.15rem; }
+
+    .answer {
+      min-height: 92px;
+      margin: 24px auto 0;
+      padding: 0 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .answer.visible { opacity: 1; transform: translateY(0); }
+    .answer p { margin: 0; color: var(--muted); font-size: 1.08rem; }
+    .answer strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--gold);
+      font-size: clamp(2.2rem, 8vw, 3.4rem);
+      font-weight: 500;
+      text-shadow: 0 0 28px rgba(246, 217, 145, .28);
+    }
+
+    .answer.visible strong { animation: reveal .8s both; }
+    .footnote { margin: 14px 0 0; color: rgba(200, 196, 220, .68); font-size: .82rem; }
+
+    .magic-burst {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      z-index: -1;
+      color: var(--gold);
+      font-size: 1.2rem;
+      pointer-events: none;
+      animation: burst 1.1s ease-out forwards;
+    }
+
+    @keyframes reveal {
+      0% { opacity: 0; transform: scale(.75); }
+      65% { opacity: 1; transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes burst {
+      from { opacity: 1; transform: translate(-50%, 0) scale(.5) rotate(0); }
+      to { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.4) rotate(100deg); }
+    }
+
+    @media (max-width: 480px) {
+      .scene { padding: 34px 16px 28px; }
+      .wizard-button { width: min(100%, 300px); margin-top: 22px; }
+      .moon { width: 210px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="moon" aria-hidden="true"></div>
+    <p class="eyebrow">Mala čarolija pod zvezdama</p>
+    <h1>Čarobnjak zna!</h1>
+    <p class="intro">Ako želiš da pogodim tvoje ime,<br>klikni na mene.</p>
+
+    <button class="wizard-button" id="guess-button" type="button" aria-label="Klikni na čarobnjaka da pogodi tvoje ime" aria-controls="answer">
+      <svg class="wizard-art" viewBox="0 0 360 330" role="img" aria-labelledby="wizard-title wizard-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="wizard-title">Nasmejani čarobnjak</title>
+        <desc id="wizard-desc">Dobrodušni čarobnjak u plavom ogrtaču, sa šiljatim šeširom i čarobnim štapićem.</desc>
+        <defs>
+          <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6661a8"/><stop offset="1" stop-color="#252b60"/></linearGradient>
+          <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8580c9"/><stop offset="1" stop-color="#33366f"/></linearGradient>
+          <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5da"/><stop offset="1" stop-color="#c9c5d6"/></linearGradient>
+          <radialGradient id="orb"><stop stop-color="#fffbd8"/><stop offset=".35" stop-color="#ffe79b"/><stop offset="1" stop-color="#e8b957"/></radialGradient>
+        </defs>
+        <!-- Floating sparkles -->
+        <path d="M52 115l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM300 95l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f6d991" opacity=".8"/>
+        <circle cx="78" cy="183" r="3" fill="#fff2bd"/><circle cx="284" cy="171" r="2.5" fill="#fff2bd"/>
+        <!-- Staff -->
+        <path d="M277 254l22-129" stroke="#936b42" stroke-width="8" stroke-linecap="round"/>
+        <path d="M299 125c-14-14-4-32 10-27 4-16 24-11 21 3 17 2 15 23 0 26-9 2-20 1-31-2z" fill="url(#orb)" stroke="#f9dfa1" stroke-width="2"/>
+        <path d="M306 110l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#fffce9" opacity=".85"/>
+        <!-- Robe and arms -->
+        <path d="M111 291c7-62 22-105 62-116h25c43 12 57 56 65 116l-25 16H137z" fill="url(#robe)" stroke="#aaa0df" stroke-width="3"/>
+        <path d="M119 222c-25 1-40 20-40 43 0 11 8 18 18 15l36-19z" fill="#55518f" stroke="#aaa0df" stroke-width="3"/>
+        <path d="M246 222c20 1 36 14 43 34l-17 9-30-22z" fill="#55518f" stroke="#aaa0df" stroke-width="3"/>
+        <path d="M155 202l30 29 31-29-10-14h-42z" fill="#f1d997"/>
+        <path d="M185 229l-11 14 11 17 12-17z" fill="#fff0c1"/>
+        <circle cx="185" cy="239" r="4" fill="#9a783e"/>
+        <!-- Face -->
+        <path d="M141 117c0-42 20-67 47-67s48 25 48 67v35c0 30-23 49-48 49s-47-19-47-49z" fill="#f0c99d" stroke="#d7a97b" stroke-width="2"/>
+        <!-- Hair and beard -->
+        <path d="M144 140c-17 5-23-15-11-25-10-14-1-28 11-27-4-18 14-26 24-17 7-17 26-14 32-4 12-12 30-3 28 11 17-2 23 16 11 25 13 13 5 31-8 32l-7-21-66-4z" fill="#f7f1df" stroke="#d5d0c2" stroke-width="3"/>
+        <path d="M151 147c-2 24 11 37 25 40l-7 31c-22-12-34-31-36-54z" fill="url(#beard)" stroke="#d5d0c2" stroke-width="2"/>
+        <path d="M217 146c4 24-7 37-21 41l7 31c21-12 34-32 35-55z" fill="url(#beard)" stroke="#d5d0c2" stroke-width="2"/>
+        <path d="M163 160c3 17 14 29 24 29s21-12 24-29c-8 7-16 9-24 9s-16-2-24-9z" fill="url(#beard)" stroke="#d5d0c2" stroke-width="2"/>
+        <!-- Eyes, brows and smile -->
+        <path d="M155 125q12-9 23 0M194 125q12-9 23 0" fill="none" stroke="#70624f" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="168" cy="137" rx="3.2" ry="4.2" fill="#34334d"/><ellipse cx="205" cy="137" rx="3.2" ry="4.2" fill="#34334d"/>
+        <path d="M182 137q-8 11 2 13" fill="none" stroke="#bf8d67" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M172 158q12 11 25 0" fill="none" stroke="#955e55" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Pointed starry hat -->
+        <path d="M128 91c26-3 62 0 113 9l-12-28c-10-25-23-52-43-56-20 17-39 42-58 75z" fill="url(#hat)" stroke="#aaa0df" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M136 89c30-6 69-2 106 9 10 3 15 11 11 17-3 7-12 8-22 5-39-11-76-15-104-9-11 2-19-1-20-8-1-7 9-12 29-14z" fill="#38396f" stroke="#aaa0df" stroke-width="3"/>
+        <path d="M186 43l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f6d991"/>
+        <circle cx="221" cy="83" r="3" fill="#f6d991"/><circle cx="157" cy="76" r="2.5" fill="#f6d991"/>
+      </svg>
+      <span class="tap-hint"><span class="spark" aria-hidden="true">✦</span> Klikni na čarobnjaka <span class="spark" aria-hidden="true">✦</span></span>
+    </button>
+
+    <section class="answer" id="answer" aria-live="polite" aria-atomic="true" hidden>
+      <p>Moja kristalna kugla kaže…</p>
+      <strong>Tvoje ime je Sandra!</strong>
+    </section>
+    <p class="footnote">✨ Čarolija radi svaki put. ✨</p>
+  </main>
+
+  <script>
+    const button = document.querySelector('#guess-button');
+    const answer = document.querySelector('#answer');
+    const scene = document.querySelector('.scene');
+    let hasGuessed = false;
+
+    button.addEventListener('click', () => {
+      if (!hasGuessed) {
+        hasGuessed = true;
+        answer.hidden = false;
+        requestAnimationFrame(() => answer.classList.add('visible'));
+        button.querySelector('.tap-hint').innerHTML = '<span class="spark" aria-hidden="true">✦</span> Pogodi ponovo <span class="spark" aria-hidden="true">✦</span>';
+        button.setAttribute('aria-label', 'Čarobnjak je pogodio: tvoje ime je Sandra. Klikni za još čarolije.');
+      }
+      makeMagic();
+    });
+
+    function makeMagic() {
+      const symbols = ['✦', '✧', '✴', '·'];
+      for (let i = 0; i < 12; i++) {
+        const sparkle = document.createElement('span');
+        sparkle.className = 'magic-burst';
+        sparkle.setAttribute('aria-hidden', 'true');
+        sparkle.textContent = symbols[i % symbols.length];
+        sparkle.style.setProperty('--x', `${Math.random() * 240 - 120}px`);
+        sparkle.style.setProperty('--y', `${Math.random() * 180 - 90}px`);
+        sparkle.style.animationDelay = `${Math.random() * .16}s`;
+        scene.appendChild(sparkle);
+        sparkle.addEventListener('animationend', () => sparkle.remove(), { once: true });
+      }
+    }
+  </script>
+</body>
+</html>
