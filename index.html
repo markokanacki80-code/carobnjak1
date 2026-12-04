@@ -261,33 +261,26 @@
           <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff5da"/><stop offset="1" stop-color="#c9c5d6"/></linearGradient>
           <radialGradient id="orb"><stop stop-color="#fffbd8"/><stop offset=".35" stop-color="#ffe79b"/><stop offset="1" stop-color="#e8b957"/></radialGradient>
         </defs>
-        <!-- Floating sparkles -->
         <path d="M52 115l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM300 95l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#f6d991" opacity=".8"/>
         <circle cx="78" cy="183" r="3" fill="#fff2bd"/><circle cx="284" cy="171" r="2.5" fill="#fff2bd"/>
-        <!-- Staff -->
         <path d="M277 254l22-129" stroke="#936b42" stroke-width="8" stroke-linecap="round"/>
         <path d="M299 125c-14-14-4-32 10-27 4-16 24-11 21 3 17 2 15 23 0 26-9 2-20 1-31-2z" fill="url(#orb)" stroke="#f9dfa1" stroke-width="2"/>
         <path d="M306 110l3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#fffce9" opacity=".85"/>
-        <!-- Robe and arms -->
         <path d="M111 291c7-62 22-105 62-116h25c43 12 57 56 65 116l-25 16H137z" fill="url(#robe)" stroke="#aaa0df" stroke-width="3"/>
         <path d="M119 222c-25 1-40 20-40 43 0 11 8 18 18 15l36-19z" fill="#55518f" stroke="#aaa0df" stroke-width="3"/>
         <path d="M246 222c20 1 36 14 43 34l-17 9-30-22z" fill="#55518f" stroke="#aaa0df" stroke-width="3"/>
         <path d="M155 202l30 29 31-29-10-14h-42z" fill="#f1d997"/>
         <path d="M185 229l-11 14 11 17 12-17z" fill="#fff0c1"/>
         <circle cx="185" cy="239" r="4" fill="#9a783e"/>
-        <!-- Face -->
         <path d="M141 117c0-42 20-67 47-67s48 25 48 67v35c0 30-23 49-48 49s-47-19-47-49z" fill="#f0c99d" stroke="#d7a97b" stroke-width="2"/>
-        <!-- Hair and beard -->
         <path d="M144 140c-17 5-23-15-11-25-10-14-1-28 11-27-4-18 14-26 24-17 7-17 26-14 32-4 12-12 30-3 28 11 17-2 23 16 11 25 13 13 5 31-8 32l-7-21-66-4z" fill="#f7f1df" stroke="#d5d0c2" stroke-width="3"/>
         <path d="M151 147c-2 24 11 37 25 40l-7 31c-22-12-34-31-36-54z" fill="url(#beard)" stroke="#d5d0c2" stroke-width="2"/>
         <path d="M217 146c4 24-7 37-21 41l7 31c21-12 34-32 35-55z" fill="url(#beard)" stroke="#d5d0c2" stroke-width="2"/>
         <path d="M163 160c3 17 14 29 24 29s21-12 24-29c-8 7-16 9-24 9s-16-2-24-9z" fill="url(#beard)" stroke="#d5d0c2" stroke-width="2"/>
-        <!-- Eyes, brows and smile -->
         <path d="M155 125q12-9 23 0M194 125q12-9 23 0" fill="none" stroke="#70624f" stroke-width="3" stroke-linecap="round"/>
         <ellipse cx="168" cy="137" rx="3.2" ry="4.2" fill="#34334d"/><ellipse cx="205" cy="137" rx="3.2" ry="4.2" fill="#34334d"/>
         <path d="M182 137q-8 11 2 13" fill="none" stroke="#bf8d67" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M172 158q12 11 25 0" fill="none" stroke="#955e55" stroke-width="2.5" stroke-linecap="round"/>
-        <!-- Pointed starry hat -->
         <path d="M128 91c26-3 62 0 113 9l-12-28c-10-25-23-52-43-56-20 17-39 42-58 75z" fill="url(#hat)" stroke="#aaa0df" stroke-width="3" stroke-linejoin="round"/>
         <path d="M136 89c30-6 69-2 106 9 10 3 15 11 11 17-3 7-12 8-22 5-39-11-76-15-104-9-11 2-19-1-20-8-1-7 9-12 29-14z" fill="#38396f" stroke="#aaa0df" stroke-width="3"/>
         <path d="M186 43l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#f6d991"/>
@@ -298,7 +291,7 @@
 
     <section class="answer" id="answer" aria-live="polite" aria-atomic="true" hidden>
       <p>Moja kristalna kugla kaže…</p>
-      <strong>Tvoje ime je Danica!</strong>
+      <strong>Tvoje ime je Milena!</strong>
     </section>
 
     <section class="fortune" id="fortune" aria-live="polite" hidden>
@@ -342,7 +335,7 @@
           fortune.classList.add('visible');
         });
         button.querySelector('.tap-hint').innerHTML = '<span class="spark" aria-hidden="true">✦</span> Pogodi ponovo <span class="spark" aria-hidden="true">✦</span>';
-        button.setAttribute('aria-label', 'Čarobnjak je pogodio: tvoje ime je Danica. Klikni za još čarolije.');
+        button.setAttribute('aria-label', 'Čarobnjak je pogodio: tvoje ime je Milena. Klikni za još čarolije.');
       }
       makeMagic();
     });
